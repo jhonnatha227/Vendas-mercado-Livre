@@ -226,7 +226,7 @@ button{font-family:inherit;color:inherit}
 <header class="top">
   <div class="top-in">
     <div class="logo">
-      <span class="logo-mark" aria-hidden="true"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8l4-4 4 2 4-3 4 3 4-1"/><path d="M6 10l3 2 3-2 3 2"/></svg></span>
+      <span class="logo-mark has-img" aria-hidden="true"><img src="logo.png" alt=""></span>
       <span>Vendas Online</span>
     </div>
     <div class="top-right"><span class="who"><span class="avatar" id="sAv">?</span><span id="sNome">Visitante</span></span></div>
@@ -620,6 +620,7 @@ function novo(id,conf){if(charts[id])charts[id].destroy();charts[id]=new Chart($
 // ===================== Dashboard gerada (visual original) =====================
 const lBtn=$("logoBtn"),lFile=$("logoFile"),lImg=$("logoImg"),lDef=$("logoDefault"),lName=$("logoName");
 function setLogo(src){lImg.src=src;lImg.hidden=false;lDef.style.display="none";lBtn.classList.add("has-img")}
+setLogo("logo.png");
 try{const v=localStorage.getItem("logo");if(v)setLogo(v)}catch(e){}
 lBtn.addEventListener("click",()=>lFile.click());
 lFile.addEventListener("change",()=>{const f=lFile.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{setLogo(r.result);try{localStorage.setItem("logo",r.result)}catch(e){}};r.readAsDataURL(f)});
