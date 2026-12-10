@@ -31,7 +31,7 @@ button{font-family:inherit;color:inherit}
 .top{background:var(--brand);color:var(--brand-ink)}
 .top-in{max-width:1320px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:24px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap}
-.logo-mark{position:relative;min-width:40px;height:30px;border-radius:999px;background:var(--card);display:grid;place-items:center;border:2px solid var(--brand-ink);cursor:pointer;padding:0 6px;color:var(--brand-ink)}
+.logo-mark{position:relative;min-width:40px;height:30px;border-radius:999px;background:var(--card);display:grid;place-items:center;border:2px solid var(--brand-ink);padding:0 6px;color:var(--brand-ink)}
 .logo-mark.has-img{border:0;background:transparent;padding:0;min-width:0;height:auto;display:flex;align-items:center;margin-block:-8px}
 .logo-mark img{height:46px;max-width:200px;object-fit:contain;display:block}
 .logo-edit{position:absolute;right:-6px;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--icon);color:#fff;display:grid;place-items:center;opacity:0;transition:opacity .15s}
@@ -369,12 +369,7 @@ button{font-family:inherit;color:inherit}
 <header class="top">
   <div class="top-in">
     <div class="logo">
-      <button class="logo-mark" id="logoBtn" title="Clique para trocar a logo" aria-label="Trocar logo">
-        <img id="logoImg" alt="" hidden>
-        <svg id="logoDefault" width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8l4-4 4 2 4-3 4 3 4-1"/><path d="M6 10l3 2 3-2 3 2"/></svg>
-        <span class="logo-edit" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>
-      </button>
-      <input type="file" id="logoFile" accept="image/*" hidden>
+      <span class="logo-mark has-img" aria-hidden="true"><img src="logo.png" alt=""></span>
       <span id="logoName" contenteditable="true" spellcheck="false" title="Clique para editar o nome">Painel do vendedor</span>
     </div>
     <label class="search" for="q">
@@ -618,12 +613,7 @@ const charts={};
 function novo(id,conf){if(charts[id])charts[id].destroy();charts[id]=new Chart($(id),conf)}
 
 // ===================== Dashboard gerada (visual original) =====================
-const lBtn=$("logoBtn"),lFile=$("logoFile"),lImg=$("logoImg"),lDef=$("logoDefault"),lName=$("logoName");
-function setLogo(src){lImg.src=src;lImg.hidden=false;lDef.style.display="none";lBtn.classList.add("has-img")}
-setLogo("logo.png");
-try{const v=localStorage.getItem("logo");if(v)setLogo(v)}catch(e){}
-lBtn.addEventListener("click",()=>lFile.click());
-lFile.addEventListener("change",()=>{const f=lFile.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{setLogo(r.result);try{localStorage.setItem("logo",r.result)}catch(e){}};r.readAsDataURL(f)});
+const lName=$("logoName");
 lName.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();lName.blur()}});
 lName.contentEditable="false";
 const uBtn=$("userBtn"),uMenu=$("userMenu");
