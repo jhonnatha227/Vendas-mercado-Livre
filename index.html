@@ -31,9 +31,9 @@ button{font-family:inherit;color:inherit}
 .top{background:var(--brand);color:var(--brand-ink)}
 .top-in{max-width:1320px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:24px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap}
-.logo-mark{position:relative;min-width:40px;height:30px;border-radius:999px;background:var(--card);display:grid;place-items:center;border:2px solid var(--brand-ink);cursor:pointer;padding:0 6px;color:var(--brand-ink)}
-.logo-mark.has-img{border:0;background:transparent;padding:0;min-width:0;height:auto;display:flex;align-items:center;margin-block:-8px}
-.logo-mark img{height:46px;max-width:200px;object-fit:contain;display:block}
+.logo-mark{position:relative;min-width:40px;height:30px;border-radius:999px;background:var(--card);display:grid;place-items:center;border:2px solid var(--brand-ink);padding:0 6px;color:var(--brand-ink)}
+.logo-mark.has-img{border:0;background:transparent;padding:0;min-width:0;height:auto;display:flex;align-items:center;margin-block:0;margin-left:4px}
+.logo-mark img{height:30px;max-width:200px;object-fit:contain;display:block}
 .logo-edit{position:absolute;right:-6px;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--icon);color:#fff;display:grid;place-items:center;opacity:0;transition:opacity .15s}
 .logo-mark:hover .logo-edit,.logo-mark:focus-visible .logo-edit{opacity:1}
 #logoName{outline:none;border-radius:4px;padding:2px 4px;cursor:text}
@@ -231,7 +231,7 @@ button{font-family:inherit;color:inherit}
 <header class="top">
   <div class="top-in">
     <div class="logo">
-      <span class="logo-mark" aria-hidden="true"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8l4-4 4 2 4-3 4 3 4-1"/><path d="M6 10l3 2 3-2 3 2"/></svg></span>
+      <span class="logo-mark has-img" aria-hidden="true"><img src="logo.png" alt=""></span>
       <span>Vendas Online</span>
     </div>
   </div>
@@ -256,7 +256,7 @@ button{font-family:inherit;color:inherit}
 <header class="top">
   <div class="top-in">
     <div class="logo">
-      <span class="logo-mark" aria-hidden="true"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8l4-4 4 2 4-3 4 3 4-1"/><path d="M6 10l3 2 3-2 3 2"/></svg></span>
+      <span class="logo-mark has-img" aria-hidden="true"><img src="logo.png" alt=""></span>
       <span>Vendas Online</span>
     </div>
     <div class="top-right"><span class="who"><span class="avatar" id="sAv">?</span><span id="sNome">Visitante</span></span><button class="ibtn" id="sSair">Sair</button></div>
@@ -266,7 +266,6 @@ button{font-family:inherit;color:inherit}
   <aside class="side" aria-label="Menu do sistema">
     <nav class="side-in">
       <div class="side-t">Sistema</div>
-      <a href="#inicio" data-v="inicio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Crescimento online</a>
       <a href="#gerador" data-v="gerador"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Gerador de dashboard</a>
       <div class="last"><a href="#dashboard" id="sideDash" aria-disabled="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4M7 12l3-3 3 2 4-4"/></svg>Dashboard de hoje</a></div>
     </nav>
@@ -399,7 +398,7 @@ button{font-family:inherit;color:inherit}
 <header class="top">
   <div class="top-in">
     <div class="logo">
-      <span class="logo-mark" aria-hidden="true"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8l4-4 4 2 4-3 4 3 4-1"/><path d="M6 10l3 2 3-2 3 2"/></svg></span>
+      <span class="logo-mark has-img" aria-hidden="true"><img src="logo.png" alt=""></span>
       <span id="logoName" contenteditable="true" spellcheck="false" title="Clique para editar o nome">Painel do vendedor</span>
     </div>
     <label class="search" for="q">
@@ -578,7 +577,7 @@ function montar(d,extra){ // monta todas as vendas do dia (e, opcionalmente, um 
     const picks=[];
     if(L.modo==="qtd"){const n=Math.min(5000,Math.max(0,Math.round(L.qtd||0)));for(let i=0;i<n;i++){const p=escolhe(()=>true);if(p)picks.push(p)}}
     else{const alvo=Math.max(0,L.valor||0);let s=0;while(picks.length<5000){const p=escolhe(q=>s+q.preco<=alvo+1e-9);if(!p)break;picks.push(p);s+=p.preco}}
-    if(!picks.length&&k===lotes.length-1&&!(L.live>0))erro=L.modo==="qtd"?"Informe uma quantidade maior que zero ou vendas ao vivo.":`O valor precisa ser de pelo menos ${brl(Math.min(...base.map(p=>p.preco)))}, o preço do produto mais barato entre os marcados.`;
+    if(!picks.length&&k===lotes.length-1)erro=L.modo==="qtd"?"Informe uma quantidade maior que zero.":`O valor precisa ser de pelo menos ${brl(Math.min(...base.map(p=>p.preco)))}, o preço do produto mais barato entre os marcados.`;
     // pedidos: às vezes várias unidades do mesmo produto saem no mesmo pedido
     const ped=[],ult={};
     picks.forEach(p=>{const o=ult[p.id];if(o&&r()<.4){o.q++}else{const n={p,q:1};ped.push(n);ult[p.id]=n}});
@@ -656,7 +655,7 @@ const lName=$("logoName");
 lName.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();lName.blur()}});
 lName.contentEditable="false";
 const uBtn=$("userBtn"),uMenu=$("userMenu");
-{const ls=uMenu.querySelectorAll(".um-link");ls[0].textContent="Voltar ao sistema";ls[0].href="#inicio";ls[1].textContent="Gerar outra dashboard";ls[1].href="#gerador";
+{const ls=uMenu.querySelectorAll(".um-link");ls[0].textContent="Voltar ao sistema";ls[0].href="#gerador";ls[1].textContent="Gerar outra dashboard";ls[1].href="#gerador";
  const sair=ls[1].cloneNode();sair.textContent="Sair";sair.href="#";sair.addEventListener("click",e=>{e.preventDefault();sairDoSistema()});ls[1].after(sair);
  ls.forEach(l=>l.addEventListener("click",()=>setMenu(false)))}
 function setMenu(o){uMenu.hidden=!o;uBtn.setAttribute("aria-expanded",o)}
@@ -757,7 +756,7 @@ function previa(){
   const meu=M.porLote[M.porLote.length-1].filter(e=>!e.vivo),it={};
   meu.forEach(e=>{const x=it[e.p.id]??={...e.p,unid:0,receita:0};x.unid+=e.q;x.receita+=e.v});
   const lin=Object.values(it).sort((a,b)=>b.receita-a.receita),u=sum(meu.map(e=>e.q)),v=sum(meu.map(e=>e.v));
-  $("gCart").innerHTML=!lin.length?`<li class="empty" style="display:block">Nenhuma venda entra agora. ${cfg.live>0?`${num(cfg.live)} venda${cfg.live>1?"s":""} ao vivo ${cfg.live>1?"vão":"vai"} sair depois de gerar.`:""}</li>`:lin.map(p=>`<li><span class="thumb">${thumb(p)}</span><div><div class="pname">${esc(p.nome)}</div><div class="q">${p.unid} × ${fmt(p.preco)}</div></div><b>${fmt(p.receita)}</b></li>`).join("")+
+  $("gCart").innerHTML=lin.map(p=>`<li><span class="thumb">${thumb(p)}</span><div><div class="pname">${esc(p.nome)}</div><div class="q">${p.unid} × ${fmt(p.preco)}</div></div><b>${fmt(p.receita)}</b></li>`).join("")+
     `<li class="tot"><span></span><div>${num(u)} produtos</div><b>${fmt(v)}</b></li>`;
   const antes=estado(montar(dia),agora),S=estado(M,agora);
   const rows=[];
@@ -820,12 +819,14 @@ function mostra(){
   if(!SESS){$("login").hidden=false;$("shell").hidden=true;$("dash").hidden=true;$("lEmail").focus();return}
   $("login").hidden=true;
   rolaDia();atualizaLinks();
-  let v=location.hash.slice(1)||(/\/catalogo\/?$/.test(location.pathname)?"catalogo":"");
+  let v=location.hash.slice(1)||(/\/catalogo\/?$/.test(location.pathname)?"catalogo":/\/crescimento\/?$/.test(location.pathname)?"crescimento":"");
+  // "Crescimento online" fica oculto: só abre pelo endereço /crescimento (#crescimento)
+  v=v==="crescimento"?"inicio":v==="inicio"?"gerador":v;
   const dash=v==="dashboard"&&dia.lotes.length&&cfg.user.trim();
   $("dash").hidden=!dash;$("shell").hidden=!!dash;
   if(dash){dashboard();window.scrollTo(0,0);return}
   if(v==="dashboard")v="gerador";
-  if(!VIEWS.includes(v))v="inicio";
+  if(!VIEWS.includes(v))v="gerador";
   VIEWS.forEach(x=>$("v-"+x).hidden=x!==v);
   document.querySelectorAll(".side a[data-v]").forEach(a=>{a.classList.toggle("on",a.dataset.v===v);a.toggleAttribute("aria-current",a.dataset.v===v)});
   usuarioShell();
