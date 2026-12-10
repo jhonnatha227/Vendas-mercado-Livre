@@ -31,9 +31,9 @@ button{font-family:inherit;color:inherit}
 .top{background:var(--brand);color:var(--brand-ink)}
 .top-in{max-width:1320px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:24px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap}
-.logo-mark{position:relative;min-width:40px;height:30px;border-radius:999px;background:var(--card);display:grid;place-items:center;border:2px solid var(--brand-ink);padding:0 6px;color:var(--brand-ink)}
-.logo-mark.has-img{border:0;background:transparent;padding:0;min-width:0;height:auto;display:flex;align-items:center;margin-block:0;margin-left:4px}
-.logo-mark img{height:30px;max-width:200px;object-fit:contain;display:block}
+.logo-mark{position:relative;min-width:40px;height:30px;border-radius:999px;background:var(--card);display:grid;place-items:center;border:2px solid var(--brand-ink);cursor:pointer;padding:0 6px;color:var(--brand-ink)}
+.logo-mark.has-img{border:0;background:transparent;padding:0;min-width:0;height:auto;display:flex;align-items:center;margin-block:-8px}
+.logo-mark img{height:46px;max-width:200px;object-fit:contain;display:block}
 .logo-edit{position:absolute;right:-6px;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--icon);color:#fff;display:grid;place-items:center;opacity:0;transition:opacity .15s}
 .logo-mark:hover .logo-edit,.logo-mark:focus-visible .logo-edit{opacity:1}
 #logoName{outline:none;border-radius:4px;padding:2px 4px;cursor:text}
@@ -217,19 +217,49 @@ button{font-family:inherit;color:inherit}
 .content .grid.g2{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);max-width:1180px}
 .cart{max-height:320px}
 @media (max-width:1100px){.content .grid.g2{grid-template-columns:1fr}}
+.login-box{max-width:440px;margin:-10px auto 0;padding:0 16px 60px;position:relative;z-index:1}
+.erro{margin:0;color:#D32F2F;font-size:13.5px}
+.fld input[readonly]{background:var(--hover);color:var(--muted)}
+#sSair{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
 
 <!-- ======================= SISTEMA ======================= -->
+<!-- ======================= LOGIN ======================= -->
+<div id="login" hidden>
+<header class="top">
+  <div class="top-in">
+    <div class="logo">
+      <span class="logo-mark" aria-hidden="true"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8l4-4 4 2 4-3 4 3 4-1"/><path d="M6 10l3 2 3-2 3 2"/></svg></span>
+      <span>Vendas Online</span>
+    </div>
+  </div>
+</header>
+<section class="hero">
+  <h1>Entrar no sistema</h1>
+  <p class="sub">Acesse com o e-mail cadastrado no grupo do trabalho.</p>
+</section>
+<main class="login-box">
+  <form class="card" id="lForm" novalidate>
+    <h2>Login</h2>
+    <div class="form">
+      <label class="fld"><span>E-mail</span><input id="lEmail" type="email" autocomplete="email" inputmode="email" placeholder="seuemail@exemplo.com"></label>
+      <p class="erro" id="lErro" role="alert" hidden></p>
+      <button class="btn wide" type="submit">Entrar</button>
+    </div>
+  </form>
+</main>
+</div>
+
 <div id="shell">
 <header class="top">
   <div class="top-in">
     <div class="logo">
-      <span class="logo-mark has-img" aria-hidden="true"><img src="logo.png" alt=""></span>
+      <span class="logo-mark" aria-hidden="true"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8l4-4 4 2 4-3 4 3 4-1"/><path d="M6 10l3 2 3-2 3 2"/></svg></span>
       <span>Vendas Online</span>
     </div>
-    <div class="top-right"><span class="who"><span class="avatar" id="sAv">?</span><span id="sNome">Visitante</span></span></div>
+    <div class="top-right"><span class="who"><span class="avatar" id="sAv">?</span><span id="sNome">Visitante</span></span><button class="ibtn" id="sSair">Sair</button></div>
   </div>
 </header>
 <div class="app">
@@ -314,7 +344,7 @@ button{font-family:inherit;color:inherit}
       <div class="form">
         <div class="two">
           <label class="fld"><span>Nome do usuário</span><input id="gUser" maxlength="40" autocomplete="name" placeholder="Ex.: Jhonnatha da Silva"></label>
-          <label class="fld"><span>E-mail (opcional)</span><input id="gMail" maxlength="60" type="email" autocomplete="email"></label>
+          <label class="fld"><span>E-mail do login</span><input id="gMail" type="email" readonly></label>
         </div>
         <div class="two">
           <label class="fld"><span>Gerar por</span><select id="gModo"><option value="qtd">Quantidade de produtos</option><option value="valor">Valor estimado</option></select></label>
@@ -369,7 +399,7 @@ button{font-family:inherit;color:inherit}
 <header class="top">
   <div class="top-in">
     <div class="logo">
-      <span class="logo-mark has-img" aria-hidden="true"><img src="logo.png" alt=""></span>
+      <span class="logo-mark" aria-hidden="true"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8l4-4 4 2 4-3 4 3 4-1"/><path d="M6 10l3 2 3-2 3 2"/></svg></span>
       <span id="logoName" contenteditable="true" spellcheck="false" title="Clique para editar o nome">Painel do vendedor</span>
     </div>
     <label class="search" for="q">
@@ -492,9 +522,18 @@ const precoTxt=p=>p.precos.map(v=>String(v).replace(".",",")).join(" / ");
 const ini1=p=>String(p.nome).trim().slice(0,1).toUpperCase()||"?";
 
 // ===================== Configuração do gerador =====================
-const PADRAO={user:"",mail:"",loja:"Central de vendedores",modo:"qtd",qtd:7,valor:2000,vpu:7.5,variacao:20,fora:[],seed:7,live:3};
-let cfg={...PADRAO,...ler("vml.cfg4",{})};
-const salva=()=>grava("vml.cfg4",cfg);
+// ===================== Login =====================
+// Alunos com acesso. Para liberar outro aluno, é só adicionar uma linha aqui.
+const USUARIOS=[
+  {email:"ofelipebisoni@gmail.com",nome:"Felipe Bisoni"},
+  {email:"jhonnatha227@gmail.com",nome:"Jhonnatha da Silva"}
+];
+const normEmail=s=>String(s||"").trim().toLowerCase();
+const SESS=USUARIOS.find(u=>u.email===normEmail(ler("vml.sessao","")))||null;
+const SUF=":"+(SESS?SESS.email:"anon"); // cada aluno tem os próprios dados salvos
+const PADRAO={user:SESS?SESS.nome:"",mail:SESS?SESS.email:"",loja:"Central de vendedores",modo:"qtd",qtd:7,valor:2000,vpu:7.5,variacao:20,fora:[],seed:7,live:3};
+let cfg={...PADRAO,...ler("vml.cfg4"+SUF,{})};if(SESS)cfg.mail=SESS.email;
+const salva=()=>grava("vml.cfg4"+SUF,cfg);
 if(cfg.vpu===22||cfg.vpu===8)cfg.vpu=7.5; // médias antigas
 if(!cfg.loja||cfg.loja==="Painel do vendedor")cfg.loja="Central de vendedores"; // nome padrão antigo
 
@@ -512,8 +551,8 @@ const inicioDia=d=>{const[dd,mm,aa]=d.split("/").map(Number);return Date.UTC(aa,
 const BLOCO=72e5,DIA=864e5;
 const hashStr=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
 
-let dia=ler("vml.dia",null);
-const salvaDia=()=>grava("vml.dia",dia);
+let dia=ler("vml.dia"+SUF,null);
+const salvaDia=()=>grava("vml.dia"+SUF,dia);
 function rolaDia(){ // troca de dia: o que foi vendido vira o "Ontem" do dia seguinte
   const hoje=diaDe(Date.now());
   if(dia&&dia.data===hoje)return false;
@@ -618,6 +657,7 @@ lName.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();lNam
 lName.contentEditable="false";
 const uBtn=$("userBtn"),uMenu=$("userMenu");
 {const ls=uMenu.querySelectorAll(".um-link");ls[0].textContent="Voltar ao sistema";ls[0].href="#inicio";ls[1].textContent="Gerar outra dashboard";ls[1].href="#gerador";
+ const sair=ls[1].cloneNode();sair.textContent="Sair";sair.href="#";sair.addEventListener("click",e=>{e.preventDefault();sairDoSistema()});ls[1].after(sair);
  ls.forEach(l=>l.addEventListener("click",()=>setMenu(false)))}
 function setMenu(o){uMenu.hidden=!o;uBtn.setAttribute("aria-expanded",o)}
 uBtn.addEventListener("click",e=>{e.stopPropagation();setMenu(uMenu.hidden)});
@@ -693,7 +733,7 @@ function modo(m){cfg.modo=m;$("gModo").value=m;
   $("gLbl").textContent=m==="qtd"?(mais?"Quantidade a mais":"Quantidade"):(mais?"Valor a mais (R$)":"Valor (R$)");
   if(document.activeElement!==$("gIn"))$("gIn").value=m==="qtd"?num(cfg.qtd):fmt(cfg.valor)}
 function formPreenche(){
-  modo(cfg.modo);$("gUser").value=cfg.user;$("gMail").value=cfg.mail;
+  modo(cfg.modo);$("gUser").value=cfg.user;$("gMail").value=cfg.mail;$("gMail").readOnly=true;
   $("gVpu").value=String(cfg.vpu||7.5).replace(".",",");$("gVar").value=String(cfg.variacao).replace(".",",");$("gLive").value=cfg.live??3;
   $("gCats").innerHTML=cat.map(p=>`<label><input type="checkbox" value="${esc(p.id)}"${cfg.fora.includes(p.id)?"":" checked"}><span>${esc(p.nome.length>28?p.nome.slice(0,27)+"…":p.nome)}</span></label>`).join("");
 }
@@ -701,7 +741,7 @@ $("gModo").addEventListener("change",e=>{modo(e.target.value);salva();previa()})
 $("gIn").addEventListener("input",e=>{const n=parseBR(e.target.value);if(cfg.modo==="qtd")cfg.qtd=n>0?Math.min(5000,Math.round(n)):0;else cfg.valor=n>0?n:0;salva();previa()});
 $("gIn").addEventListener("blur",()=>modo(cfg.modo));
 $("gIn").addEventListener("focus",e=>e.target.select());
-[["gUser","user",v=>v],["gMail","mail",v=>v],["gVpu","vpu",v=>{const n=parseBR(v);return n>0?Math.min(1000,n):7.5}],
+[["gUser","user",v=>v],["gVpu","vpu",v=>{const n=parseBR(v);return n>0?Math.min(1000,n):7.5}],
  ["gLive","live",v=>{const n=parseBR(v);return n>0?Math.min(200,Math.round(n)):0}],["gVar","variacao",v=>{const n=parseBR(v);return isNaN(n)?0:Math.max(-90,n)}]]
   .forEach(([id,k,f])=>$(id).addEventListener("input",e=>{cfg[k]=f(e.target.value);salva();if(k==="user")usuarioShell();previa()}));
 $("gCats").addEventListener("change",()=>{cfg.fora=[...$("gCats").querySelectorAll("input:not(:checked)")].map(i=>i.value);salva();previa()});
@@ -770,8 +810,15 @@ function inicio(){
 }
 
 // ===================== Navegação =====================
+function sairDoSistema(){try{localStorage.removeItem("vml.sessao")}catch(e){}location.hash="";location.reload()}
+$("sSair").addEventListener("click",sairDoSistema);
+$("lForm").addEventListener("submit",e=>{e.preventDefault();const m=normEmail($("lEmail").value),u=USUARIOS.find(x=>x.email===m);
+  if(!u){$("lErro").textContent=m?"Este e-mail não tem acesso ao sistema.":"Digite o seu e-mail.";$("lErro").hidden=false;return}
+  grava("vml.sessao",u.email);location.reload()});
 const VIEWS=["inicio","gerador","catalogo"];
 function mostra(){
+  if(!SESS){$("login").hidden=false;$("shell").hidden=true;$("dash").hidden=true;$("lEmail").focus();return}
+  $("login").hidden=true;
   rolaDia();atualizaLinks();
   let v=location.hash.slice(1)||(/\/catalogo\/?$/.test(location.pathname)?"catalogo":"");
   const dash=v==="dashboard"&&dia.lotes.length&&cfg.user.trim();
