@@ -525,7 +525,8 @@ const ini1=p=>String(p.nome).trim().slice(0,1).toUpperCase()||"?";
 // Alunos com acesso. Para liberar outro aluno, é só adicionar uma linha aqui.
 const USUARIOS=[
   {email:"ofelipebisoni@gmail.com",nome:"Felipe Bisoni"},
-  {email:"jhonnatha227@gmail.com",nome:"Jhonnatha da Silva"}
+  {email:"jhonnatha227@gmail.com",nome:"Jhonnatha da Silva"},
+  {email:"iisaacalcantara@gmail.com",nome:"Isaac Alcantara"}
 ];
 const normEmail=s=>String(s||"").trim().toLowerCase();
 const SESS=USUARIOS.find(u=>u.email===normEmail(ler("vml.sessao","")))||null;
